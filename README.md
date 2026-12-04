@@ -119,12 +119,17 @@ scripts/                             check_env.py (environment check), prepare_d
 If you use this code, please cite:
 
 ```bibtex
-@article{billouard2025tileandslide,
-  title   = {Tile and Slide: A New Framework for Scaling NeRF from Local to Global 3D Earth Observation},
-  author  = {Billouard, Camille and Derksen, Dawa and Constantin, Alexandre and Vallet, Bruno},
-  journal = {arXiv preprint arXiv:2507.01631},
-  year    = {2025}
-}
+@INPROCEEDINGS{11375190,
+  author={Billouard, Camille and Derksen, Dawa and Constantin, Alexandre and Vallet, Bruno},
+  booktitle={2025 IEEE/CVF International Conference on Computer Vision Workshops (ICCVW)}, 
+  title={Tile and Slide : A New Framework for Scaling NeRF from Local to Global 3D Earth Observation}, 
+  year={2025},
+  volume={},
+  number={},
+  pages={3778-3788},
+  keywords={Training;Earth;Image segmentation;Three-dimensional displays;Scalability;Image edge detection;Graphics processing units;Neural radiance field;Satellite images;Time complexity;Neural Radiance Field;NeRF;Earth-Observation;Saling;3D;Novel View Synthesis;Satellite imagery;Tiling},
+  doi={10.1109/ICCVW69036.2025.00394}}
+
 ```
 
 ## Acknowledgements
@@ -166,13 +171,5 @@ released with [Sat-NeRF](https://github.com/centreborelli/satnerf) (bundle-adjus
   number  = {1},
   pages   = {103--105},
   year    = {2019}
-}
-
-@inproceedings{bosch2019semantic,
-  title     = {Semantic Stereo for Incidental Satellite Images},
-  author    = {Bosch, Marc and Foster, Kevin and Christie, Gordon and Wang, Sean and Hager, Gregory D. and Brown, Myron},
-  booktitle = {IEEE Winter Conference on Applications of Computer Vision (WACV)},
-  pages     = {1524--1532},
-  year      = {2019}
 }
 ```
