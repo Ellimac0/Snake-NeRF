@@ -1,0 +1,26 @@
+/outputs/
+/data/
+*.ckpt
+*.pth
+*.tif
+*.mp4
+*.loc
+**/frames/
+**/nerfstudio_tifs/
+code_snapshot.tar.gz
+.pixi/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local caches and builds
+.pip-cache/
+.pixi-cache/
+.pixi-cache-tmp/
+.torch_extensions/
+*.egg-info/
+tcnn_build.log
+
+# Generated images and local lock files
+*.png
+*.lock

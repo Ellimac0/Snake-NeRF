@@ -1,0 +1,87 @@
+[workspace]
+name = "snake"
+version = "1.1.5"
+description = "Snake-NeRF (Tile and Slide) on a reduced nerfstudio and a modified nerfacc"
+channels = ["nvidia/label/cuda-11.8.0", "nvidia", "conda-forge"]
+platforms = [{ platform = "linux-64", glibc = "2.30" }]
+
+
+[activation.env]
+TORCH_EXTENSIONS_DIR = "$PWD/.torch_extensions"
+PIP_CACHE_DIR = "$PWD/.pip-cache"
+# ---------------------------------------------------------------------------
+# Conda side: interpreter, CUDA 11.8 toolchain (nvcc + cuobjdump), host
+# compilers, GDAL stack. Installed before any PyPI resolution, so nvcc is on
+# PATH when the CUDA extensions are compiled.
+# ---------------------------------------------------------------------------
+[dependencies]
+setuptools = "<82"
+python = "3.10.*"
+pip = ">=24.0,<25"
+numpy = "1.24.*"
+
+libcusparse-dev = { version = "*", channel = "nvidia/label/cuda-11.8.0" }
+libcublas-dev = { version = "*", channel = "nvidia/label/cuda-11.8.0" }
+libcufft-dev = { version = "*", channel = "nvidia/label/cuda-11.8.0" }
+libcusolver-dev = { version = "*", channel = "nvidia/label/cuda-11.8.0" }
+libcurand-dev = { version = "*", channel = "nvidia/label/cuda-11.8.0" }
+cuda-nvcc = { version = "*", channel = "nvidia/label/cuda-11.8.0" }
+cuda-cudart-dev = { version = "*", channel = "nvidia/label/cuda-11.8.0" }
+cuda-driver-dev = { version = "*", channel = "nvidia/label/cuda-11.8.0" }
+
+# nvcc 11.8 refuses host compilers newer than GCC 11.
+gcc_linux-64 = "11.*"
+gxx_linux-64 = "11.*"
+ninja = ">=1.11"
+
+# Geospatial stack (rasterio and its libgdal from conda-forge).
+rasterio = "*"
+pyproj = "*"
+ffmpeg = ">=8.0.1,<9"
+
+[pypi-dependencies]
+# CUDA 11.8 wheel: the +cu118 local version only exists on the PyTorch index.
+torch = { version = "==2.1.2+cu118", index = "https://download.pytorch.org/whl/cu118" }
+
+# The modified nerfacc, from a local source tree. NOT the PyPI release.
+# Editable matters here: _backend.py globs csrc/*.cu relative to its own
+# __file__ at runtime, so the sources must stay where you edit them.
+nerfacc = { path = "./_nerfacc", editable = true }
+
+# The modified nerfstudio, from this repository.
+nerfstudio = { path = ".", editable = true }
+
+# Pinned to the reference environment (srtm4 is a dependency of rpcm).
+rpcm = "==1.4.10"
+srtm4 = "==1.2.5"
+utm = "==0.8.1"
+psutil = "==7.0.0"
+nvidia-ml-py = "*"
+
+# ---------------------------------------------------------------------------
+# GPU architecture is auto-detected.
+#
+# You build and train on the same machine, so both compilers read the capability
+# straight off the visible GPU: torch.utils.cpp_extension for nerfacc,
+# torch.cuda.get_device_capability() for tiny-cuda-nn's setup.py.
+#
+# Override only if you compile for a GPU that is not the one in front of you.
+# [activation.env]
+# TORCH_CUDA_ARCH_LIST = "8.0"
+# TCNN_CUDA_ARCHITECTURES = "80"
+# ---------------------------------------------------------------------------
+
+[tasks]
+# tiny-cuda-nn cannot be a path dependency: it is a git subdirectory build.
+# Commit pinned to the one of the reference environment.
+install-tcnn = "python -c 'import tinycudann' || python -m pip install --no-build-isolation ninja git+https://github.com/NVlabs/tiny-cuda-nn/@075158a70b87dba8729188a9cadc9411cfa4b71d#subdirectory=bindings/torch"
+
+# nerfacc compiles at first import, not at install time. Importing it once here
+# gets the multi-minute build out of the way before you start training.
+warmup-nerfacc = "python -c 'from nerfacc.cuda._backend import _C; assert _C is not None; print(\"nerfacc CUDA backend ready\")'"
+
+build = { cmd = "echo build done", depends-on = ["install-tcnn", "warmup-nerfacc"] }
+
+verify = { cmd = "python scripts/check_env.py", depends-on = ["build"] }
+
+train-dfc = { cmd = "ns-train scalesat_dfc_jax214_reco2", depends-on = ["verify"] }

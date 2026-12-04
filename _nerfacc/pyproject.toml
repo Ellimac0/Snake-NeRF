@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nerfacc"
+version = "0.5.3"
+description = "nerfacc 0.5.3 with the Snake-NeRF CUDA kernels (RPC rays, merge of the tile samples, order of the tiles along a ray)"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+dependencies = ["rich>=12"]
+
+# Deliberately NOT declaring torch here. torch is pinned in the workspace
+# pixi.toml to the +cu118 wheel; repeating it risks the resolver pulling a
+# different build from the default index. This package is pure Python at build
+# time: the CUDA sources are compiled at first import by nerfacc/cuda/_backend.py,
+# which imports torch at runtime, not at build time.
+
+# Project root is _nerfacc/, package is _nerfacc/nerfacc/.
+[tool.setuptools.packages.find]
+include = ["nerfacc*"]
+
+# The .cu / .cpp / .cuh sources must travel with the package: _backend.py globs
+# them from the installed location at runtime.
+[tool.setuptools.package-data]
+"nerfacc.cuda" = [
+    "csrc/*.cu",
+    "csrc/*.cpp",
+    "csrc/include/*.cuh",
+    "csrc/include/*.hpp",
+]
