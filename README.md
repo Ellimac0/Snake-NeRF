@@ -1,23 +1,27 @@
 <h1 align="center">Tile and Slide: Snake-NeRF</h1>
-
+ 
 <p align="center">
   <b>A New Framework for Scaling NeRF from Local to Global 3D Earth Observation</b><br>
-  Camille Billouard, Dawa Derksen, Alexandre Constantin, Bruno Vallet
+  Camille Billouard, Dawa Derksen, Alexandre Constantin, Bruno Vallet<br>
+  ICCV 2025 Workshops (3D-VAST)
 </p>
-
+ 
 <p align="center">
+  <a href="https://openaccess.thecvf.com/content/ICCV2025W/3D-VAST/papers/Billouard_Tile_and_Slide__A_New_Framework_for_Scaling_NeRF_ICCVW_2025_paper.pdf"><img alt="ICCVW 2025" src="https://img.shields.io/badge/ICCV_Workshops-2025-1f6feb.svg"></a>
   <a href="https://arxiv.org/abs/2507.01631"><img alt="arXiv" src="https://img.shields.io/badge/arXiv-2507.01631-b31b1b.svg"></a>
   <a href="INSTALL.md"><img alt="Install" src="https://img.shields.io/badge/docs-INSTALL.md-2ea44f.svg"></a>
   <a href="USAGE.md"><img alt="Usage" src="https://img.shields.io/badge/docs-USAGE.md-2ea44f.svg"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache_2.0-blue.svg"></a>
 </p>
-
+ 
 <p align="center">
-  <a href="https://arxiv.org/abs/2507.01631"><b>Paper</b></a> ·
+  <a href="https://openaccess.thecvf.com/content/ICCV2025W/3D-VAST/papers/Billouard_Tile_and_Slide__A_New_Framework_for_Scaling_NeRF_ICCVW_2025_paper.pdf"><b>Paper</b></a> ·
+  <a href="https://arxiv.org/abs/2507.01631"><b>arXiv</b></a> ·
   <a href="INSTALL.md"><b>Installation</b></a> ·
   <a href="USAGE.md"><b>Usage</b></a> ·
   <a href="#citation"><b>Citation</b></a>
 </p>
+
 
 ---
 
